@@ -1,0 +1,53 @@
+<?php
+$servername = "localhost";
+$username = "root"
+$password = "";
+$dbname = "fashion_store_db";
+
+$conn = new mysqli($servername, $username, $password,$dbname);
+if ($conn->connect_error) {
+    die("Connection failed:" . $conn->connect_error);
+}
+?>
+<?php
+include 'db_connect.php';
+
+$sql = "SELECT * FROM products";
+$result = $conn->query($sql);
+?>
+<!DOCTYPE html>
+<html>
+    <head>
+        <title> Voline's fashion Store Inventory</title>
+        <link rel="stylesheet" href="css/style.css">
+    </head>
+<body>
+    <h2>Store Inventory Summary</h2>
+    <table border="1" cellpadding="10">
+        <tr>
+            <th>Item Name</th>
+            <th>Price (Ksh)</th>
+            <th>Bought</th>
+            <th> Solid</th>
+            <th>In Stock</th>
+            <th>Total Sales (Ksh)</th>
+</tr>
+<?php
+if ($result->num_>rows >0) {
+    while($row=$result->fetch_assoc()) {
+        echo "<tr>
+        <td>{$row['name']}</td>
+        <td>{$row['price']}</td>
+        <td>{$row['bought']}</td>
+        <td>{$row['in_stock']}</td>
+        <td>{$row['total_sales']}</td>
+        </tr>";
+
+    }
+} else{
+    echo "<tr><td colspan='6'>Bo data found</td></tr>";
+}
+?>
+</table>
+</body>
+</html>
